@@ -1,12 +1,12 @@
 import { useState } from "react"
 export function ManagePageRow({ leetcode, onSave }) {
-    const [questionName, setQuestionName] = useState(leetcode.questionName)
-    const [completedDate, setCompletedDate] = useState(leetcode.completedDate)
+    const [questionName, setQuestionName] = useState(leetcode.question_name)
+    const [completedDate, setCompletedDate] = useState(leetcode.completed_date)
     const [difficulty, setDifficulty] = useState(leetcode.difficulty)
-    const [questionLink, setQuestionLink] = useState(leetcode.questionLink)
-    const [nextReviewedDate, setNextReviewedDate] = useState(leetcode.nextReviewedDate)
-    const [reviewNum, setReviewNum] = useState(leetcode.reviewNum)
-    const [isComplete, setIsComplete] = useState(leetcode.isComplete)
+    const [questionLink, setQuestionLink] = useState(leetcode.question_link)
+    const [nextReviewedDate, setNextReviewedDate] = useState(leetcode.next_reviewed_date)
+    const [reviewNum, setReviewNum] = useState(leetcode.review_num)
+    const [isComplete, setIsComplete] = useState(leetcode.is_complete)
     const [memo, setMemo] = useState(leetcode.memo)
     const [type,  setType] = useState(leetcode.type)
 

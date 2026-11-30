@@ -8,7 +8,7 @@ export function calculateNextReview(leetCode) {
         case 0:
             newLeetCode.review_num++;
             newLeetCode.completed_date = dayjs().format('YYYY-MM-DD')
-            newLeetCode.next_Reviewed_date = addDays(newLeetCode.completed_date, 4)
+            newLeetCode.next_reviewed_date = addDays(newLeetCode.completed_date, 4)
             break;
         case 1:
             newLeetCode.review_num++;

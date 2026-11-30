@@ -41,7 +41,7 @@ export function LeetCodeAdd({ leetCodeList, setLeetCodeList }) {
                 completed_date: completedDate,
                 type:type,
                 difficulty: difficulty,
-                question_Link: questionLink,
+                question_link: questionLink,
                 next_reviewed_date: addDays(completedDate, 3),
                 memo: memo,
                 review_num: 0,

@@ -11,7 +11,7 @@ export function NeedReview({ leetCodeList, setLeetCodeList }) {
             <div className="leetcode-list-container">
                 {leetCodeList
                     .filter((leetCode) =>
-                        dayjs(leetCode.next_Reviewed_date).diff(dayjs().format('YYYY-MM-DD'), 'day') <= 0 &&
+                        dayjs(leetCode.next_reviewed_date).diff(dayjs().format('YYYY-MM-DD'), 'day') <= 0 &&
                         leetCode.is_complete === false
                     )
                     .map((leetCode) => (
