@@ -51,15 +51,15 @@ export function ManagePageRow({ leetcode, onSave }) {
         if (questionName !== "" && questionLink !== "") {
             const newLeetCode = {
                 id: leetcode.id,
-                questionName: questionName,
-                completedDate: completedDate,
+                question_name: questionName,
+                completed_date: completedDate,
                 type:type,
                 difficulty: difficulty,
-                questionLink: questionLink,
-                nextReviewedDate: nextReviewedDate,
+                question_link: questionLink,
+                next_reviewed_date: nextReviewedDate,
                 memo:memo,
-                reviewNum: reviewNum,
-                isComplete: isComplete
+                review_num: reviewNum,
+                is_complete: isComplete
             }
 
             onSave(newLeetCode)

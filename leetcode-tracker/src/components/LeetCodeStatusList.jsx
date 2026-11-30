@@ -10,10 +10,10 @@ export function LeetCodeStatusList({ leetCodeList, setLeetCodeList }) {
             </h1>
             <div className="leetcode-list-container">
                 {leetCodeList.map((leetCode) => {
-                    if (leetCode.isComplete === false) {
+                    if (leetCode.is_complete === false) {
                         return (
                             <div className="leetcode-list-item" id={leetCode.id} key={leetCode.id}>
-                                <div className="leetcode-list-name" >{leetCode.questionName}</div>
+                                <div className="leetcode-list-name" >{leetCode.question_name}</div>
                                 <div className="leetcode-list-type" >{leetCode.type}</div>  
                                 <button className={`leetcode-reviewed-button ${leetCode.difficulty}`} onClick={() => {
                                     setLeetCodeList(leetCodeList.map(thisLeetCode => thisLeetCode.id === leetCode.id ? calculateNextReview(leetCode) : thisLeetCode))
@@ -21,10 +21,10 @@ export function LeetCodeStatusList({ leetCodeList, setLeetCodeList }) {
                                     Reviewed
                                 </button>
 
-                                <div className="leetcode-list-nextdate">{leetCode.nextReviewedDate} </div>
-                                <div className="leetcode-list-reviews" >{leetCode.reviewNum} / 4 Reviews  </div>
+                                <div className="leetcode-list-nextdate">{leetCode.next_reviewed_date} </div>
+                                <div className="leetcode-list-reviews" >{leetCode.review_num} / 4 Reviews  </div>
                                 <div  type="text" className="leetcode-list-memo">{leetCode.memo} </div >
-                                <div className="leetcode-list-question-link">{leetCode.questionLink}  </div>
+                                <div className="leetcode-list-question-link">{leetCode.question_link}  </div>
                                 <LeetCodeDelete targetID={leetCode.id} leetCodeList={leetCodeList} setLeetCodeList={setLeetCodeList} />
                             </div>
                         )

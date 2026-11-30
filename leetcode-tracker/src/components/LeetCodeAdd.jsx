@@ -37,15 +37,15 @@ export function LeetCodeAdd({ leetCodeList, setLeetCodeList }) {
         if (questionName !== "" && questionLink !== "") {
             const newLeetCode = {
                 id: crypto.randomUUID(),
-                questionName: questionName,
-                completedDate: completedDate,
+                question_name: questionName,
+                completed_date: completedDate,
                 type:type,
                 difficulty: difficulty,
-                questionLink: questionLink,
-                nextReviewedDate: addDays(completedDate, 3),
+                question_Link: questionLink,
+                next_reviewed_date: addDays(completedDate, 3),
                 memo: memo,
-                reviewNum: 0,
-                isComplete: false
+                review_num: 0,
+                is_complete: false
             }
 
             setLeetCodeList([...leetCodeList, newLeetCode])
