@@ -55,7 +55,6 @@ export function LeetCodeAdd({ leetCodeList, setLeetCodeList }) {
             setQuestionLink("")
             setMemo("")
             setType("")
-            localStorage.setItem("leetCodeList", JSON.stringify(leetCodeList))
         }
 
     }
@@ -75,7 +74,7 @@ export function LeetCodeAdd({ leetCodeList, setLeetCodeList }) {
                     e.target.style.height = "auto";
                     e.target.style.height = e.target.scrollHeight + "px";
                 }}
-                    rows={1} />
+                    rows={1} value={memo}/>
                 <fieldset className="difficulty-group">
                     <input type="radio" id="easy" name="difficulty" value="easy" checked={difficulty === 'easy'} onChange={changeDifficulty} />
                     <label htmlFor="easy" className="difficulty easy">easy</label>

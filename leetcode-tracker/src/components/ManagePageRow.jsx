@@ -8,7 +8,7 @@ export function ManagePageRow({ leetcode, onSave }) {
     const [reviewNum, setReviewNum] = useState(leetcode.reviewNum)
     const [isComplete, setIsComplete] = useState(leetcode.isComplete)
     const [memo, setMemo] = useState(leetcode.memo)
-    const [type,  setType] = useState("")
+    const [type,  setType] = useState(leetcode.type)
 
     function changeName(e) {
         setQuestionName(e.target.value);
@@ -74,11 +74,11 @@ export function ManagePageRow({ leetcode, onSave }) {
                 <input type="date" name="question-next-review-date" value={nextReviewedDate} onChange={changeReviewDate} />
                 <input type="text" className="main-text-type" value={type} onChange={changeType} placeholder="Type" />
                 <input type="radio" id={`easy-${leetcode.id}`} name={`difficulty-${leetcode.id}`} value="easy" checked={difficulty === 'easy'} onChange={changeDifficulty} />
-                <label htmlFor="easy">easy</label>
+                <label htmlFor={`easy-${leetcode.id}`}>easy</label>
                 <input type="radio" id={`medium-${leetcode.id}`} name={`difficulty-${leetcode.id}`} value="medium" checked={difficulty === 'medium'} onChange={changeDifficulty} />
-                <label htmlFor="medium">medium</label>
+                <label htmlFor={`medium-${leetcode.id}`}>medium</label>
                 <input type="radio" id={`hard-${leetcode.id}`} name={`difficulty-${leetcode.id}`} value="hard" checked={difficulty === 'hard'} onChange={changeDifficulty} />
-                <label htmlFor="hard">hard</label>
+                <label htmlFor={`hard-${leetcode.id}`}>hard</label>
                 <input type="text" value={memo} onChange={changeMemo}/>
                 <input type="text" name="question-link" value={questionLink} onChange={changeQuestionLink} />
                 <input type="number" name="review-number" value={reviewNum} onChange={changeReviewNum} />

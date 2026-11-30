@@ -1,14 +1,16 @@
 import dayjs from "dayjs";
-import { addDays } from "../utils/ChangeDates";
+import { addDays } from "./ChangeDates";
 
 export function calculateNextReview(leetCode) {
     const newLeetCode = {
         id: leetCode.id,
         questionName: leetCode.questionName,
         completedDate: leetCode.completedDate,
+        type:leetCode.type,
         difficulty: leetCode.difficulty,
         questionLink: leetCode.questionLink,
         nextReviewedDate: leetCode.completedDate,
+        memo: leetCode.memo,
         reviewNum: leetCode.reviewNum,
         isComplete: leetCode.isComplete
     }

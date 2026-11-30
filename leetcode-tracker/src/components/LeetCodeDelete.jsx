@@ -2,7 +2,7 @@ export function LeetCodeDelete ({targetID, leetCodeList, setLeetCodeList})
 {
     function deleteLeetCode()
     {
-        if (window.confirm())
+        if (window.confirm("Delete Item?"))
         {
             const updatedList = leetCodeList.filter((leetCode) => leetCode.id !== targetID)
             setLeetCodeList(updatedList)

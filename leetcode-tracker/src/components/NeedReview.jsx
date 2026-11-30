@@ -1,5 +1,5 @@
 import dayjs from "dayjs"
-import { calculateNextReview } from "../utils/CalculateNextReview"
+import { calculateNextReview } from "../utils/CalculateNextReview.js"
 import {LeetCodeDelete} from "./LeetCodeDelete"
 
 export function NeedReview({ leetCodeList, setLeetCodeList }) {
