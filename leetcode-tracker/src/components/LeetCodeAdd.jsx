@@ -1,14 +1,16 @@
 import { useState } from "react"
 import { addDays } from "../utils/ChangeDates"
+import { supabase } from "../lib/supabaseClient"
+import  dayjs  from "dayjs"
 import './LeetCodeAdd.css'
 export function LeetCodeAdd({ leetCodeList, setLeetCodeList }) {
     const [questionName, setQuestionName] = useState("")
-    const [completedDate, setCompletedDate] = useState("")
+    const [completedDate, setCompletedDate] = useState(dayjs().format('YYYY-MM-DD'))
     const [difficulty, setDifficulty] = useState("")
     const [questionLink, setQuestionLink] = useState("")
     const [memo, setMemo] = useState("")
-    const [type,  setType] = useState("")
-    
+    const [type, setType] = useState("")
+
     function changeName(e) {
         setQuestionName(e.target.value);
     }
@@ -33,14 +35,15 @@ export function LeetCodeAdd({ leetCodeList, setLeetCodeList }) {
         setType(e.target.value)
     }
 
-    function saveChange() {
+    async function saveChange() {
         if (questionName !== "" && questionLink !== "") {
+
             const newLeetCode = {
                 id: crypto.randomUUID(),
                 question_name: questionName,
-                completed_date: completedDate,
-                type:type,
-                difficulty: difficulty,
+                completed_date: completedDate === null ? dayjs().format('YYYY-MM-DD') : completedDate,
+                type: type,
+                difficulty: difficulty === null ? "" : difficulty,
                 question_link: questionLink,
                 next_reviewed_date: addDays(completedDate, 3),
                 memo: memo,
@@ -48,9 +51,20 @@ export function LeetCodeAdd({ leetCodeList, setLeetCodeList }) {
                 is_complete: false
             }
 
-            setLeetCodeList([...leetCodeList, newLeetCode])
+            const { data, error } = await supabase
+                .from("leetcode_problems")
+                .insert(newLeetCode)
+                .select()
+
+            if (error) {
+                console.error(error)
+                alert("Save failed")
+                return
+            }
+
+            setLeetCodeList((prev) => [...prev, data[0]])
             setQuestionName("")
-            setCompletedDate("")
+            setCompletedDate(dayjs().format('YYYY-MM-DD'))
             setDifficulty("")
             setQuestionLink("")
             setMemo("")
@@ -74,7 +88,7 @@ export function LeetCodeAdd({ leetCodeList, setLeetCodeList }) {
                     e.target.style.height = "auto";
                     e.target.style.height = e.target.scrollHeight + "px";
                 }}
-                    rows={1} value={memo}/>
+                    rows={1} value={memo} />
                 <fieldset className="difficulty-group">
                     <input type="radio" id="easy" name="difficulty" value="easy" checked={difficulty === 'easy'} onChange={changeDifficulty} />
                     <label htmlFor="easy" className="difficulty easy">easy</label>
