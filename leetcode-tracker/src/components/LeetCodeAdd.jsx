@@ -3,7 +3,7 @@ import { addDays } from "../utils/ChangeDates"
 import { supabase } from "../lib/supabaseClient"
 import  dayjs  from "dayjs"
 import './LeetCodeAdd.css'
-export function LeetCodeAdd({ leetCodeList, setLeetCodeList }) {
+export function LeetCodeAdd({ setLeetCodeList }) {
     const [questionName, setQuestionName] = useState("")
     const [completedDate, setCompletedDate] = useState(dayjs().format('YYYY-MM-DD'))
     const [difficulty, setDifficulty] = useState("")
